@@ -13,15 +13,15 @@
  },
  "search-text-percent": {
   "status": 200,
-  "body": "{\"success\":true,\"data\":{\"messages\":[],\"total\":0,\"limit\":50,\"offset\":0}}"
+  "body": "{\"success\":true,\"data\":{\"messages\":[{\"id\":\"m5\",\"tenantId\":\"default\",\"channel\":\"maw\",\"source\":null,\"direction\":null,\"fromId\":\"claude48\",\"toId\":\"jan\",\"threadKey\":\"v:a|b:1\",\"text\":\"progress is 100% done, file_name.md, back\\\\slash\",\"raw\":null,\"rawPath\":null,\"ts\":1750000003000,\"ingestedAt\":1750000000009}],\"total\":1,\"limit\":50,\"offset\":0}}"
  },
  "search-text-underscore": {
   "status": 200,
-  "body": "{\"success\":true,\"data\":{\"messages\":[],\"total\":0,\"limit\":50,\"offset\":0}}"
+  "body": "{\"success\":true,\"data\":{\"messages\":[{\"id\":\"m5\",\"tenantId\":\"default\",\"channel\":\"maw\",\"source\":null,\"direction\":null,\"fromId\":\"claude48\",\"toId\":\"jan\",\"threadKey\":\"v:a|b:1\",\"text\":\"progress is 100% done, file_name.md, back\\\\slash\",\"raw\":null,\"rawPath\":null,\"ts\":1750000003000,\"ingestedAt\":1750000000009}],\"total\":1,\"limit\":50,\"offset\":0}}"
  },
  "search-text-backslash": {
   "status": 200,
-  "body": "{\"success\":true,\"data\":{\"messages\":[],\"total\":0,\"limit\":50,\"offset\":0}}"
+  "body": "{\"success\":true,\"data\":{\"messages\":[{\"id\":\"m5\",\"tenantId\":\"default\",\"channel\":\"maw\",\"source\":null,\"direction\":null,\"fromId\":\"claude48\",\"toId\":\"jan\",\"threadKey\":\"v:a|b:1\",\"text\":\"progress is 100% done, file_name.md, back\\\\slash\",\"raw\":null,\"rawPath\":null,\"ts\":1750000003000,\"ingestedAt\":1750000000009}],\"total\":1,\"limit\":50,\"offset\":0}}"
  },
  "search-text-thai": {
   "status": 200,

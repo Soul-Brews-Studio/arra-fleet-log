@@ -1,7 +1,8 @@
 // fl-filters.ts: query-parameter parsing of GET /api/fleet-log/search, the same rules as core's
 // src/routes/fleet-log/filters.ts (#2879), producing SQL text and parameters instead of a drizzle expression.
 // `from` / `to` are sender and recipient, `since` / `until` the window; a value it does not understand is a 400, never
-// a silent match-everything. Kept bug for bug: escapeLikePattern adds backslashes but core's LIKE has no ESCAPE clause.
+// a silent match-everything. The LIKE carries ESCAPE '\' so the backslashes escapeLikePattern adds are honoured: a query with
+// a literal %, _ or \ finds it (core's LIKE had no ESCAPE clause, so such a query matched nothing; fixed here, 0.1.1).
 
 /** Mirrors FLEET_CHANNELS in frontend/src/pages/fleetLogMock.ts. */
 export const FLEET_CHANNELS = ['maw', 'vault', 'webhook', 'discord', 'agent-team', 'git'] as const;
@@ -50,7 +51,7 @@ export function buildFleetWhere(tenantId: string, query: FleetSearchQuery): Wher
   const parts = ['tenant_id = ?'];
   const params: Array<string | number> = [tenantId];
   const text = query.query?.trim();
-  if (text) { parts.push('text LIKE ?'); params.push(`%${escapeLikePattern(text)}%`); }
+  if (text) { parts.push("text LIKE ? ESCAPE '\\'"); params.push(`%${escapeLikePattern(text)}%`); }
   const channels = query.channel?.trim() ? parseChannels(query.channel) : [];
   if (channels.length > 0) { parts.push(`channel IN (${channels.map(() => '?').join(', ')})`); params.push(...channels); }
   const from = query.from?.trim();
