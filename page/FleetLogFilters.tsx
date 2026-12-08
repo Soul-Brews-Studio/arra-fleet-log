@@ -2,8 +2,8 @@ import { PillRow, pillClass, UI } from '@arra/ui';
 import type { ReactNode } from 'react';
 import { FLEET_CHANNELS, type FleetChannel, type FleetLogFilters } from './fleetLogMock';
 
-export const inputClass = `${UI.input} min-w-0`;
-const labelClass = 'flex min-w-0 flex-col gap-1.5 text-[11px] font-mono uppercase tracking-wide text-text-muted';
+export const inputClass = `${UI.input} fl:min-w-0`;
+const labelClass = 'fl:flex fl:min-w-0 fl:flex-col fl:gap-1.5 fl:text-[11px] fl:font-mono fl:uppercase fl:tracking-wide fl:text-text-muted';
 const ghostButton = UI.btn;
 
 function Field({ id, label, children }: { id: string; label: string; children: ReactNode }) {
@@ -17,8 +17,8 @@ export function FleetLogFilterBar({ filters, onChange, onToggle, onReset }: {
   onReset: () => void;
 }) {
   return (
-    <section className="mb-4 flex flex-col gap-4 rounded-xl border border-border bg-bg-card p-4" aria-label="Fleet log filters">
-      <div className="grid gap-3 lg:grid-cols-[minmax(0,1.2fr)_repeat(4,minmax(0,0.8fr))_auto] lg:items-end">
+    <section className="fl:mb-4 fl:flex fl:flex-col fl:gap-4 fl:rounded-xl fl:border fl:border-border fl:bg-bg-card fl:p-4" aria-label="Fleet log filters">
+      <div className="fl:grid fl:gap-3 fl:lg:grid-cols-[minmax(0,1.2fr)_repeat(4,minmax(0,0.8fr))_auto] fl:lg:items-end">
         <Field id="fleet-log-query" label="Search text">
           <input id="fleet-log-query" className={inputClass} type="search" placeholder="handoff, customer, schema…" value={filters.query} onChange={(event) => onChange({ query: event.currentTarget.value })} />
         </Field>
@@ -36,8 +36,8 @@ export function FleetLogFilterBar({ filters, onChange, onToggle, onReset }: {
         </Field>
         <button className={ghostButton} type="button" onClick={onReset}>Reset</button>
       </div>
-      <div className="flex flex-wrap items-center gap-3">
-        <span className="text-[11px] font-mono uppercase tracking-wide text-text-muted">Channel</span>
+      <div className="fl:flex fl:flex-wrap fl:items-center fl:gap-3">
+        <span className="fl:text-[11px] fl:font-mono fl:uppercase fl:tracking-wide fl:text-text-muted">Channel</span>
         <PillRow label="Channel filter">
           {FLEET_CHANNELS.map((channel) => {
             const selected = filters.channels.includes(channel);
