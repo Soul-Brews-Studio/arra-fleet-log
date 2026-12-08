@@ -1,9 +1,11 @@
 {
   "name": "fleet-log",
   "version": "0.1.0",
-  "description": "The fleet message log: search every channel (maw, vault, webhook, discord, agent-team, git) and read a thread oldest-first. Owns the tables fleet_messages and fleet_ingest_cursor, and ingests an oracle's psi/inbox vault messages.",
+  "description": "The fleet message log: search every channel (maw, vault, webhook, discord, agent-team, git) and read a thread oldest-first, with its Studio page. Owns the tables fleet_messages and fleet_ingest_cursor, and ingests an oracle's psi/inbox vault messages.",
   "entry": "./index.ts",
   "tier": "extra",
+  "sdk": "^0.2.0",
+  "host": { "needs": ["db", "tenant"] },
   "db": {
     "migrations": "./migrations",
     "tables": ["fleet_messages", "fleet_ingest_cursor"],
@@ -12,5 +14,7 @@
   "apiRoutes": [
     { "path": "/api/fleet-log/search", "methods": ["GET"], "handler": "search" },
     { "path": "/api/fleet-log/thread/:key", "methods": ["GET"], "handler": "thread" }
-  ]
+  ],
+  "pages": [{ "path": "/fleet-log", "bundle": "fleet-log.page.mjs", "css": "fleet-log.page.css" }],
+  "menu": [{ "section": "workspace", "label": "Fleet log", "path": "/fleet-log", "order": 20 }]
 }

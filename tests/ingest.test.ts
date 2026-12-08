@@ -4,9 +4,10 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { Database } from 'bun:sqlite';
+import type { HostDb } from '../plugin-sdk.d.ts';
 import { ingestVaultInbox } from '../fl-ingest.ts';
 import { parseVaultMessage, vaultThreadKey } from '../fl-vault.ts';
-import { freshDb } from './fixture.ts';
+import { freshDb, hostDb } from './fixture.ts';
 
 let dir = '';
 afterEach(() => { if (dir) fs.rmSync(dir, { recursive: true, force: true }); dir = ''; });
@@ -20,11 +21,12 @@ function repo() {
     fs.writeFileSync(file, body);
     fs.utimesSync(file, new Date(mtime), new Date(mtime));
   };
-  return { root, write, db: freshDb(path.join(dir, 'oracle.db')) };
+  const raw = freshDb(path.join(dir, 'oracle.db'));
+  return { root, write, raw, db: hostDb(raw) };
 }
 const msg = (from: string, to: string, ts: string, text: string) => `---\nfrom: ${from}\nto: ${to}\ntimestamp: ${ts}\nread: false\n---\n${text}\n`;
-const rows = (db: Database) => db.query('SELECT * FROM fleet_messages ORDER BY id').all() as any[];
-const cursor = (db: Database) => db.query('SELECT * FROM fleet_ingest_cursor').all() as any[];
+const rows = (db: Database | HostDb) => ('all' in db ? db.all('SELECT * FROM fleet_messages ORDER BY id') : db.query('SELECT * FROM fleet_messages ORDER BY id').all()) as any[];
+const cursor = (db: HostDb) => db.all('SELECT * FROM fleet_ingest_cursor') as any[];
 
 describe('ingestVaultInbox', () => {
   test('upserts frontmatter messages with an approximate thread key, and records the cursor', () => {
@@ -83,18 +85,10 @@ describe('ingestVaultInbox', () => {
     const { root, db } = repo();
     fs.rmSync(path.join(root, 'ψ'), { recursive: true });
     expect(() => ingestVaultInbox({ repoRoot: root, db })).toThrow('Vault inbox not found');
-    const bare = new Database(':memory:');
+    const bare = hostDb(new Database(':memory:'));
     expect(() => ingestVaultInbox({ repoRoot: root, db: bare })).toThrow('table fleet_messages does not exist');
   });
 
-  test('with dbPath it opens, writes and closes its own handle', () => {
-    const { root, write, db } = repo();
-    write('a.md', msg('x', 'y', '2026-07-01T00:00:00.000Z', 'one'), '2026-07-01T00:01:00Z');
-    db.close();
-    expect(ingestVaultInbox({ repoRoot: root, dbPath: path.join(dir, 'oracle.db') }).rowCount).toBe(1);
-    const check = new Database(path.join(dir, 'oracle.db'), { readonly: true });
-    expect(rows(check)).toHaveLength(1);
-  });
 });
 
 describe('parsing', () => {

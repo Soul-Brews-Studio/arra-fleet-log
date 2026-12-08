@@ -1,7 +1,7 @@
 // plugin.json against the files: every handler it names is an export of index.ts, the routes sit at the paths core
 // serves (GET only: a log is read, never written), and the db block names exactly the two adopted tables.
 import { describe, expect, test } from 'bun:test';
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import * as plugin from '../index.ts';
 import { ROOT } from './fixture.ts';
@@ -29,11 +29,17 @@ describe('plugin.json', () => {
     expect(statements).toHaveLength(7);
     for (const s of statements) expect(s).toMatch(/^CREATE (TABLE|INDEX) IF NOT EXISTS /);
   });
-  test('no mcpTools, menu or pages yet: core has none to match; the page stays in core until phase B', () => {
+  test('host: db and tenant, read-only (no write block); the SDK range is the one the host speaks', () => {
+    expect(manifest.host).toEqual({ needs: ['db', 'tenant'] });
+    expect(manifest.sdk).toBe('^0.2.0');
+  });
+  test('no mcpTools (core had none); the Fleet log page is a bundle at /fleet-log and the tab is the built-in def\'s', () => {
     expect(manifest.mcpTools).toBeUndefined();
-    expect(manifest.pages).toBeUndefined();
+    expect(manifest.pages).toEqual([{ path: '/fleet-log', bundle: 'fleet-log.page.mjs', css: 'fleet-log.page.css' }]);
+    expect(manifest.menu).toEqual([{ section: 'workspace', label: 'Fleet log', path: '/fleet-log', order: 20 }]);
+    for (const f of ['fleet-log.page.mjs', 'fleet-log.page.css']) expect(existsSync(join(ROOT, f))).toBe(true);
   });
   test('every source file is at most 250 lines', () => {
-    for (const f of readdirSync(ROOT).filter((n) => /\.(ts|mjs|json)$/.test(n))) expect(readFileSync(join(ROOT, f), 'utf8').split('\n').length).toBeLessThanOrEqual(250);
+    for (const f of readdirSync(ROOT).filter((n) => /\.(ts|json)$/.test(n))) expect(readFileSync(join(ROOT, f), 'utf8').split('\n').length).toBeLessThanOrEqual(250);
   });
 });

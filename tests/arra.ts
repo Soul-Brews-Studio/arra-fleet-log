@@ -1,6 +1,6 @@
 // The arra side, for the tests that need the real thing (ARRA_ROOT = an arra-oracle-v3 checkout with node_modules and
-// #3132 merged): its migrations to build a core-shaped database, its plugin loader to adopt and mount this plugin, and
-// its own fleet-log routes (the code this plugin replaces) to answer the same requests.
+// the plugin host (#3132, #3133) merged): its migrations to build a core-shaped database, its plugin loader to adopt and
+// mount this plugin, and its tenant layer.
 // Everything is imported by path at call time, so a machine without a checkout just skips these files.
 import { cpSync, mkdirSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -24,7 +24,7 @@ export async function bootArra(seedRows?: (sqlite: Database) => void) {
   const { openCoreDb } = await import(`${ARRA_ROOT}/tests/plugins/_plugin-db-fixture.ts`);
   const sqlite: Database = openCoreDb(dbFile);
   seedRows?.(sqlite);
-  process.env.ORACLE_DB_PATH = dbFile;            // before core's db module is imported: that is what it opens, and what the plugin's openDb() opens
+  process.env.ORACLE_DB_PATH = dbFile;            // before core's db module is imported: that is what it opens, and what ctx.host.db is
   const { loadUnifiedPlugins } = await import(`${ARRA_ROOT}/src/plugins/unified-loader.ts`);
   const { handleWith } = await import(`${ARRA_ROOT}/tests/plugins/_fixtures.ts`);
   const boot = async () => {
@@ -35,9 +35,8 @@ export async function bootArra(seedRows?: (sqlite: Database) => void) {
   return { sqlite, dbFile, boot, cleanup: () => rmSync(base, { recursive: true, force: true }) };
 }
 
-/** core's own answer: its fleet-log routes behind the same tenant layer the server wraps every request in. */
-export async function coreFetch(): Promise<(request: Request) => Promise<Response>> {
-  const routes = (await import(`${ARRA_ROOT}/src/routes/fleet-log/routes.gen.ts`)).default;
+/** The tenant layer the server wraps every request in (src/middleware/tenant.ts): it validates the tenant before any route, a plugin's too. */
+export async function withTenantLayer(handle: (request: Request) => Promise<Response>): Promise<(request: Request) => Promise<Response>> {
   const { createTenantFetch } = await import(`${ARRA_ROOT}/src/middleware/tenant.ts`);
-  return createTenantFetch((request: Request) => routes.handle(request));
+  return createTenantFetch(handle);
 }

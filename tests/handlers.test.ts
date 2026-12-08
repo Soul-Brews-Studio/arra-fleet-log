@@ -1,15 +1,12 @@
 // The two routes on a temp database: the behaviours core's tests/http/fleet-log/ pins (newest first, from/to are people,
 // 400 not match-everything, tenant isolation, paging), each one a request through the plugin's handlers.
 import { describe, expect, test } from 'bun:test';
-import { createHandlers } from '../fl-handlers.ts';
 import { drive } from './drive.ts';
 import { freshDb, seed, T0 } from './fixture.ts';
 
-// one database for the whole file: createHandlers calls getDb() per request, so hand it the same one
 const db = seed(freshDb());
-const handlers = createHandlers(() => db);
 const get = async (path: string, headers?: Record<string, string>) => {
-  const a = await drive(handlers, { name: 'x', path, headers });
+  const a = await drive(db, { name: 'x', path, headers });
   return { status: a.status, json: JSON.parse(a.body) as any };
 };
 const ids = (r: { json: any }) => r.json.data.messages.map((m: any) => m.id);
@@ -87,12 +84,7 @@ describe('tenants', () => {
     expect((await get('/api/fleet-log/search', { 'x-oracle-tenant': 'nobody' })).json.data.total).toBe(0);
     expect(ids(await get('/api/fleet-log/search?query=indexer', { 'x-oracle-tenant': 'acme' }))).toEqual(['o1']);
   });
-  test('a bad or conflicting tenant is a 400, not the default tenant', async () => {
-    const bad = await get('/api/fleet-log/search', { 'x-oracle-tenant': '!!' });
-    expect([bad.status, bad.json]).toEqual([400, { success: false, error: 'invalid tenant id' }]);
-    const clash = await get('/api/fleet-log/search', { 'x-oracle-tenant': 'acme', 'x-org-id': 'other' });
-    expect([clash.status, clash.json.error]).toEqual([400, 'conflicting tenant headers']);
-  });
+  // a bad or conflicting tenant is a 400 from core's tenant layer before any route: see golden-arra.test.ts
 });
 
 describe('GET /api/fleet-log/thread/:key', () => {

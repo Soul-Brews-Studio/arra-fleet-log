@@ -7,7 +7,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { ingestVaultInbox } from '../fl-ingest.ts';
 import { ARRA_ROOT, bootArra } from './arra.ts';
-import { ROWS, seed } from './fixture.ts';
+import { ROWS, hostDb, seed } from './fixture.ts';
 
 const cleanups: Array<() => void> = [];
 afterAll(() => cleanups.forEach((fn) => fn()));
@@ -55,7 +55,7 @@ describe.skipIf(!ARRA_ROOT)('arra adopts the fleet-log tables in place (#3132)',
     mkdirSync(join(repo, 'ψ', 'inbox'), { recursive: true });
     writeFileSync(join(repo, 'ψ', 'inbox', 'a.md'), '---\nfrom: digger\nto: m5:digger\ntimestamp: 2026-07-01T00:05:00.000Z\n---\nhello from the vault\n');
 
-    expect(ingestVaultInbox({ repoRoot: repo, dbPath: arra.dbFile })).toMatchObject({ processed: 1, rowCount: 1 });
+    expect(ingestVaultInbox({ repoRoot: repo, db: hostDb(arra.sqlite) })).toMatchObject({ processed: 1, rowCount: 1 });
 
     const res = await handle(new Request('http://local/api/fleet-log/search?query=hello%20from'));
     const body = (await res.json()) as any;

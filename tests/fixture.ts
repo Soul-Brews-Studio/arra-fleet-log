@@ -1,9 +1,10 @@
 // A temp database made from the plugin's own migrations, a seed with the awkward cases, and the request list that the
-// handler, golden and parity tests all replay.
+// handler, handler and golden tests all replay.
 import { Database } from 'bun:sqlite';
 import { mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import type { HostDb } from '../plugin-sdk.d.ts';
 
 export const ROOT = join(import.meta.dir, '..');
 export const T0 = 1_750_000_000_000;
@@ -13,6 +14,17 @@ export function freshDb(path = join(mkdtempSync(join(tmpdir(), 'arra-fleet-log-'
   const db = new Database(path);
   for (const statement of readFileSync(join(ROOT, 'migrations', '0000_adopt.sql'), 'utf8').split('--> statement-breakpoint')) db.run(statement);
   return db;
+}
+
+/** A bun:sqlite database in the shape of ctx.host.db (all, get, run), so tests hand the handlers what the host would. */
+export function hostDb(db: Database): HostDb {
+  const self: HostDb = {
+    all: <T>(sql: string, params: unknown[] = []) => db.query(sql).all(...(params as never[])) as T[],
+    get: <T>(sql: string, params: unknown[] = []) => (db.query(sql).get(...(params as never[])) ?? null) as T | null,
+    run: (sql, params = []) => db.query(sql).run(...(params as never[])),
+    transaction: (fn) => db.transaction(() => fn(self))(),
+  };
+  return self;
 }
 
 type Row = { id: string; tenant?: string; channel: string; source?: string | null; direction?: string | null; from?: string | null; to?: string | null; thread?: string | null; text?: string | null; raw?: string | null; rawPath?: string | null; ts: number };
@@ -35,11 +47,12 @@ export function seed(db: Database, rows = ROWS): Database {
   return db;
 }
 
-export interface Case { name: string; path: string; headers?: Record<string, string> }
+/** `hostTenant`: the answer comes from core's tenant fetch layer, which runs before any route; only a booted arra can give it. */
+export interface Case { name: string; path: string; headers?: Record<string, string>; hostTenant?: true }
 const q = (qs: string) => `/api/fleet-log/search${qs}`;
 const th = (key: string) => `/api/fleet-log/thread/${encodeURIComponent(key)}`;
 
-/** Every request the golden and parity tests replay: success, filters, every 400, tenants, threads. */
+/** Every request the golden tests replay: success, filters, every 400, tenants, threads. */
 export const CASES: Case[] = [
   { name: 'search-all', path: q('') },
   { name: 'search-text', path: q('?query=vector%20jobs') },
@@ -77,8 +90,8 @@ export const CASES: Case[] = [
   { name: 'err-zero-limit', path: q('?limit=0') },
   { name: 'err-fractional-limit', path: q('?limit=1.5') },
   { name: 'err-word-offset', path: q('?offset=abc') },
-  { name: 'err-bad-tenant', path: q(''), headers: { 'x-oracle-tenant': '!!' } },
-  { name: 'err-conflicting-tenants', path: q(''), headers: { 'x-oracle-tenant': 'acme', 'x-org-id': 'other' } },
+  { name: 'err-bad-tenant', path: q(''), headers: { 'x-oracle-tenant': '!!' }, hostTenant: true },
+  { name: 'err-conflicting-tenants', path: q(''), headers: { 'x-oracle-tenant': 'acme', 'x-org-id': 'other' }, hostTenant: true },
   { name: 'thread-th-1', path: th('th-1') },
   { name: 'thread-th-2', path: th('th-2') },
   { name: 'thread-piped-key', path: th('v:a|b:1') },
