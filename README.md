@@ -62,3 +62,5 @@ ARRA_ROOT=/path/to/arra-oracle-v3 just with-arra
 ```
 
 `just test` runs on temp databases. `just with-arra` also needs an arra checkout with `node_modules`: it builds a database from core's migrations, lets arra's loader adopt the tables and mount the plugin behind arra's tenant layer, and replays the recorded core answers. `just build` rebuilds the page bundle after a change in `page/`. `just install` copies the plugin into `~/.arra/plugins/fleet-log`.
+
+Versioning: CalVer `yy.m.d-alpha.HMM`, `just calver` to bump.

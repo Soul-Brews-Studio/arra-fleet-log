@@ -1,6 +1,6 @@
 {
   "name": "fleet-log",
-  "version": "0.1.1",
+  "version": "26.12.8-alpha.1436",
   "description": "The fleet message log: search every channel (maw, vault, webhook, discord, agent-team, git) and read a thread oldest-first, with its Studio page. Owns the tables fleet_messages and fleet_ingest_cursor, and ingests an oracle's psi/inbox vault messages.",
   "entry": "./index.ts",
   "tier": "extra",

@@ -44,3 +44,7 @@ install:
     mkdir -p "$dest"
     rsync -a --exclude .git --exclude node_modules --exclude tests --exclude scripts --exclude page --exclude build.ts ./ "$dest/"
     echo "installed: $dest (arra picks it up without a restart; the server migrates its tables on load)"
+
+# bump the CalVer version (yy.m.d-alpha.HMM) in plugin.json and package.json; `just calver --check` only prints
+calver *ARGS:
+    bun scripts/calver.ts {{ARGS}}
