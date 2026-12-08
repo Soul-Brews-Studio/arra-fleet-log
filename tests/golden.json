@@ -1,0 +1,178 @@
+{
+ "search-all": {
+  "status": 200,
+  "body": "{\"success\":true,\"data\":{\"messages\":[{\"id\":\"m7\",\"tenantId\":\"default\",\"channel\":\"agent-team\",\"source\":null,\"direction\":null,\"fromId\":\"a\",\"toId\":\"b\",\"threadKey\":\"th-2\",\"text\":\"Indexer in mixed CASE\",\"raw\":null,\"rawPath\":null,\"ts\":1750000004000,\"ingestedAt\":1750000000009},{\"id\":\"m6\",\"tenantId\":\"default\",\"channel\":\"webhook\",\"source\":null,\"direction\":null,\"fromId\":\"hook\",\"toId\":\"jan\",\"threadKey\":\"th-2\",\"text\":\"ไทย ข้อความ ภาษาไทย\",\"raw\":null,\"rawPath\":null,\"ts\":1750000003000,\"ingestedAt\":1750000000009},{\"id\":\"m5\",\"tenantId\":\"default\",\"channel\":\"maw\",\"source\":null,\"direction\":null,\"fromId\":\"claude48\",\"toId\":\"jan\",\"threadKey\":\"v:a|b:1\",\"text\":\"progress is 100% done, file_name.md, back\\\\slash\",\"raw\":null,\"rawPath\":null,\"ts\":1750000003000,\"ingestedAt\":1750000000009},{\"id\":\"m4\",\"tenantId\":\"default\",\"channel\":\"git\",\"source\":null,\"direction\":null,\"fromId\":null,\"toId\":null,\"threadKey\":null,\"text\":null,\"raw\":null,\"rawPath\":null,\"ts\":1750000002000,\"ingestedAt\":1750000000009},{\"id\":\"m3\",\"tenantId\":\"default\",\"channel\":\"discord\",\"source\":null,\"direction\":null,\"fromId\":\"atlas\",\"toId\":\"jan\",\"threadKey\":\"th-2\",\"text\":\"unrelated chatter\",\"raw\":null,\"rawPath\":null,\"ts\":1750000002000,\"ingestedAt\":1750000000009},{\"id\":\"m2\",\"tenantId\":\"default\",\"channel\":\"vault\",\"source\":\"arra-oracle-v3\",\"direction\":\"inbound\",\"fromId\":\"digger\",\"toId\":\"m5:digger\",\"threadKey\":\"th-1\",\"text\":\"keep rawPath and threadKey approximate\",\"raw\":null,\"rawPath\":\"ψ/inbox/x.md\",\"ts\":1750000001000,\"ingestedAt\":1750000000009},{\"id\":\"m1\",\"tenantId\":\"default\",\"channel\":\"maw\",\"source\":\"ledger\",\"direction\":\"outbound\",\"fromId\":\"claude48\",\"toId\":\"m5:arra-oracle-v3\",\"threadKey\":\"th-1\",\"text\":\"the indexer queued zero vector jobs\",\"raw\":\"{\\\"a\\\":1}\",\"rawPath\":null,\"ts\":1750000000000,\"ingestedAt\":1750000000009}],\"total\":7,\"limit\":50,\"offset\":0}}"
+ },
+ "search-text": {
+  "status": 200,
+  "body": "{\"success\":true,\"data\":{\"messages\":[{\"id\":\"m1\",\"tenantId\":\"default\",\"channel\":\"maw\",\"source\":\"ledger\",\"direction\":\"outbound\",\"fromId\":\"claude48\",\"toId\":\"m5:arra-oracle-v3\",\"threadKey\":\"th-1\",\"text\":\"the indexer queued zero vector jobs\",\"raw\":\"{\\\"a\\\":1}\",\"rawPath\":null,\"ts\":1750000000000,\"ingestedAt\":1750000000009}],\"total\":1,\"limit\":50,\"offset\":0}}"
+ },
+ "search-text-case-insensitive": {
+  "status": 200,
+  "body": "{\"success\":true,\"data\":{\"messages\":[{\"id\":\"m7\",\"tenantId\":\"default\",\"channel\":\"agent-team\",\"source\":null,\"direction\":null,\"fromId\":\"a\",\"toId\":\"b\",\"threadKey\":\"th-2\",\"text\":\"Indexer in mixed CASE\",\"raw\":null,\"rawPath\":null,\"ts\":1750000004000,\"ingestedAt\":1750000000009},{\"id\":\"m1\",\"tenantId\":\"default\",\"channel\":\"maw\",\"source\":\"ledger\",\"direction\":\"outbound\",\"fromId\":\"claude48\",\"toId\":\"m5:arra-oracle-v3\",\"threadKey\":\"th-1\",\"text\":\"the indexer queued zero vector jobs\",\"raw\":\"{\\\"a\\\":1}\",\"rawPath\":null,\"ts\":1750000000000,\"ingestedAt\":1750000000009}],\"total\":2,\"limit\":50,\"offset\":0}}"
+ },
+ "search-text-percent": {
+  "status": 200,
+  "body": "{\"success\":true,\"data\":{\"messages\":[],\"total\":0,\"limit\":50,\"offset\":0}}"
+ },
+ "search-text-underscore": {
+  "status": 200,
+  "body": "{\"success\":true,\"data\":{\"messages\":[],\"total\":0,\"limit\":50,\"offset\":0}}"
+ },
+ "search-text-backslash": {
+  "status": 200,
+  "body": "{\"success\":true,\"data\":{\"messages\":[],\"total\":0,\"limit\":50,\"offset\":0}}"
+ },
+ "search-text-thai": {
+  "status": 200,
+  "body": "{\"success\":true,\"data\":{\"messages\":[{\"id\":\"m6\",\"tenantId\":\"default\",\"channel\":\"webhook\",\"source\":null,\"direction\":null,\"fromId\":\"hook\",\"toId\":\"jan\",\"threadKey\":\"th-2\",\"text\":\"ไทย ข้อความ ภาษาไทย\",\"raw\":null,\"rawPath\":null,\"ts\":1750000003000,\"ingestedAt\":1750000000009}],\"total\":1,\"limit\":50,\"offset\":0}}"
+ },
+ "search-channel-one": {
+  "status": 200,
+  "body": "{\"success\":true,\"data\":{\"messages\":[{\"id\":\"m2\",\"tenantId\":\"default\",\"channel\":\"vault\",\"source\":\"arra-oracle-v3\",\"direction\":\"inbound\",\"fromId\":\"digger\",\"toId\":\"m5:digger\",\"threadKey\":\"th-1\",\"text\":\"keep rawPath and threadKey approximate\",\"raw\":null,\"rawPath\":\"ψ/inbox/x.md\",\"ts\":1750000001000,\"ingestedAt\":1750000000009}],\"total\":1,\"limit\":50,\"offset\":0}}"
+ },
+ "search-channel-many": {
+  "status": 200,
+  "body": "{\"success\":true,\"data\":{\"messages\":[{\"id\":\"m5\",\"tenantId\":\"default\",\"channel\":\"maw\",\"source\":null,\"direction\":null,\"fromId\":\"claude48\",\"toId\":\"jan\",\"threadKey\":\"v:a|b:1\",\"text\":\"progress is 100% done, file_name.md, back\\\\slash\",\"raw\":null,\"rawPath\":null,\"ts\":1750000003000,\"ingestedAt\":1750000000009},{\"id\":\"m2\",\"tenantId\":\"default\",\"channel\":\"vault\",\"source\":\"arra-oracle-v3\",\"direction\":\"inbound\",\"fromId\":\"digger\",\"toId\":\"m5:digger\",\"threadKey\":\"th-1\",\"text\":\"keep rawPath and threadKey approximate\",\"raw\":null,\"rawPath\":\"ψ/inbox/x.md\",\"ts\":1750000001000,\"ingestedAt\":1750000000009},{\"id\":\"m1\",\"tenantId\":\"default\",\"channel\":\"maw\",\"source\":\"ledger\",\"direction\":\"outbound\",\"fromId\":\"claude48\",\"toId\":\"m5:arra-oracle-v3\",\"threadKey\":\"th-1\",\"text\":\"the indexer queued zero vector jobs\",\"raw\":\"{\\\"a\\\":1}\",\"rawPath\":null,\"ts\":1750000000000,\"ingestedAt\":1750000000009}],\"total\":3,\"limit\":50,\"offset\":0}}"
+ },
+ "search-channel-only-commas": {
+  "status": 200,
+  "body": "{\"success\":true,\"data\":{\"messages\":[{\"id\":\"m7\",\"tenantId\":\"default\",\"channel\":\"agent-team\",\"source\":null,\"direction\":null,\"fromId\":\"a\",\"toId\":\"b\",\"threadKey\":\"th-2\",\"text\":\"Indexer in mixed CASE\",\"raw\":null,\"rawPath\":null,\"ts\":1750000004000,\"ingestedAt\":1750000000009},{\"id\":\"m6\",\"tenantId\":\"default\",\"channel\":\"webhook\",\"source\":null,\"direction\":null,\"fromId\":\"hook\",\"toId\":\"jan\",\"threadKey\":\"th-2\",\"text\":\"ไทย ข้อความ ภาษาไทย\",\"raw\":null,\"rawPath\":null,\"ts\":1750000003000,\"ingestedAt\":1750000000009},{\"id\":\"m5\",\"tenantId\":\"default\",\"channel\":\"maw\",\"source\":null,\"direction\":null,\"fromId\":\"claude48\",\"toId\":\"jan\",\"threadKey\":\"v:a|b:1\",\"text\":\"progress is 100% done, file_name.md, back\\\\slash\",\"raw\":null,\"rawPath\":null,\"ts\":1750000003000,\"ingestedAt\":1750000000009},{\"id\":\"m4\",\"tenantId\":\"default\",\"channel\":\"git\",\"source\":null,\"direction\":null,\"fromId\":null,\"toId\":null,\"threadKey\":null,\"text\":null,\"raw\":null,\"rawPath\":null,\"ts\":1750000002000,\"ingestedAt\":1750000000009},{\"id\":\"m3\",\"tenantId\":\"default\",\"channel\":\"discord\",\"source\":null,\"direction\":null,\"fromId\":\"atlas\",\"toId\":\"jan\",\"threadKey\":\"th-2\",\"text\":\"unrelated chatter\",\"raw\":null,\"rawPath\":null,\"ts\":1750000002000,\"ingestedAt\":1750000000009},{\"id\":\"m2\",\"tenantId\":\"default\",\"channel\":\"vault\",\"source\":\"arra-oracle-v3\",\"direction\":\"inbound\",\"fromId\":\"digger\",\"toId\":\"m5:digger\",\"threadKey\":\"th-1\",\"text\":\"keep rawPath and threadKey approximate\",\"raw\":null,\"rawPath\":\"ψ/inbox/x.md\",\"ts\":1750000001000,\"ingestedAt\":1750000000009},{\"id\":\"m1\",\"tenantId\":\"default\",\"channel\":\"maw\",\"source\":\"ledger\",\"direction\":\"outbound\",\"fromId\":\"claude48\",\"toId\":\"m5:arra-oracle-v3\",\"threadKey\":\"th-1\",\"text\":\"the indexer queued zero vector jobs\",\"raw\":\"{\\\"a\\\":1}\",\"rawPath\":null,\"ts\":1750000000000,\"ingestedAt\":1750000000009}],\"total\":7,\"limit\":50,\"offset\":0}}"
+ },
+ "search-from": {
+  "status": 200,
+  "body": "{\"success\":true,\"data\":{\"messages\":[{\"id\":\"m5\",\"tenantId\":\"default\",\"channel\":\"maw\",\"source\":null,\"direction\":null,\"fromId\":\"claude48\",\"toId\":\"jan\",\"threadKey\":\"v:a|b:1\",\"text\":\"progress is 100% done, file_name.md, back\\\\slash\",\"raw\":null,\"rawPath\":null,\"ts\":1750000003000,\"ingestedAt\":1750000000009},{\"id\":\"m1\",\"tenantId\":\"default\",\"channel\":\"maw\",\"source\":\"ledger\",\"direction\":\"outbound\",\"fromId\":\"claude48\",\"toId\":\"m5:arra-oracle-v3\",\"threadKey\":\"th-1\",\"text\":\"the indexer queued zero vector jobs\",\"raw\":\"{\\\"a\\\":1}\",\"rawPath\":null,\"ts\":1750000000000,\"ingestedAt\":1750000000009}],\"total\":2,\"limit\":50,\"offset\":0}}"
+ },
+ "search-to": {
+  "status": 200,
+  "body": "{\"success\":true,\"data\":{\"messages\":[{\"id\":\"m6\",\"tenantId\":\"default\",\"channel\":\"webhook\",\"source\":null,\"direction\":null,\"fromId\":\"hook\",\"toId\":\"jan\",\"threadKey\":\"th-2\",\"text\":\"ไทย ข้อความ ภาษาไทย\",\"raw\":null,\"rawPath\":null,\"ts\":1750000003000,\"ingestedAt\":1750000000009},{\"id\":\"m5\",\"tenantId\":\"default\",\"channel\":\"maw\",\"source\":null,\"direction\":null,\"fromId\":\"claude48\",\"toId\":\"jan\",\"threadKey\":\"v:a|b:1\",\"text\":\"progress is 100% done, file_name.md, back\\\\slash\",\"raw\":null,\"rawPath\":null,\"ts\":1750000003000,\"ingestedAt\":1750000000009},{\"id\":\"m3\",\"tenantId\":\"default\",\"channel\":\"discord\",\"source\":null,\"direction\":null,\"fromId\":\"atlas\",\"toId\":\"jan\",\"threadKey\":\"th-2\",\"text\":\"unrelated chatter\",\"raw\":null,\"rawPath\":null,\"ts\":1750000002000,\"ingestedAt\":1750000000009}],\"total\":3,\"limit\":50,\"offset\":0}}"
+ },
+ "search-from-and-to": {
+  "status": 200,
+  "body": "{\"success\":true,\"data\":{\"messages\":[{\"id\":\"m5\",\"tenantId\":\"default\",\"channel\":\"maw\",\"source\":null,\"direction\":null,\"fromId\":\"claude48\",\"toId\":\"jan\",\"threadKey\":\"v:a|b:1\",\"text\":\"progress is 100% done, file_name.md, back\\\\slash\",\"raw\":null,\"rawPath\":null,\"ts\":1750000003000,\"ingestedAt\":1750000000009}],\"total\":1,\"limit\":50,\"offset\":0}}"
+ },
+ "search-window-ms": {
+  "status": 200,
+  "body": "{\"success\":true,\"data\":{\"messages\":[{\"id\":\"m6\",\"tenantId\":\"default\",\"channel\":\"webhook\",\"source\":null,\"direction\":null,\"fromId\":\"hook\",\"toId\":\"jan\",\"threadKey\":\"th-2\",\"text\":\"ไทย ข้อความ ภาษาไทย\",\"raw\":null,\"rawPath\":null,\"ts\":1750000003000,\"ingestedAt\":1750000000009},{\"id\":\"m5\",\"tenantId\":\"default\",\"channel\":\"maw\",\"source\":null,\"direction\":null,\"fromId\":\"claude48\",\"toId\":\"jan\",\"threadKey\":\"v:a|b:1\",\"text\":\"progress is 100% done, file_name.md, back\\\\slash\",\"raw\":null,\"rawPath\":null,\"ts\":1750000003000,\"ingestedAt\":1750000000009},{\"id\":\"m4\",\"tenantId\":\"default\",\"channel\":\"git\",\"source\":null,\"direction\":null,\"fromId\":null,\"toId\":null,\"threadKey\":null,\"text\":null,\"raw\":null,\"rawPath\":null,\"ts\":1750000002000,\"ingestedAt\":1750000000009},{\"id\":\"m3\",\"tenantId\":\"default\",\"channel\":\"discord\",\"source\":null,\"direction\":null,\"fromId\":\"atlas\",\"toId\":\"jan\",\"threadKey\":\"th-2\",\"text\":\"unrelated chatter\",\"raw\":null,\"rawPath\":null,\"ts\":1750000002000,\"ingestedAt\":1750000000009},{\"id\":\"m2\",\"tenantId\":\"default\",\"channel\":\"vault\",\"source\":\"arra-oracle-v3\",\"direction\":\"inbound\",\"fromId\":\"digger\",\"toId\":\"m5:digger\",\"threadKey\":\"th-1\",\"text\":\"keep rawPath and threadKey approximate\",\"raw\":null,\"rawPath\":\"ψ/inbox/x.md\",\"ts\":1750000001000,\"ingestedAt\":1750000000009}],\"total\":5,\"limit\":50,\"offset\":0}}"
+ },
+ "search-window-iso": {
+  "status": 200,
+  "body": "{\"success\":true,\"data\":{\"messages\":[{\"id\":\"m7\",\"tenantId\":\"default\",\"channel\":\"agent-team\",\"source\":null,\"direction\":null,\"fromId\":\"a\",\"toId\":\"b\",\"threadKey\":\"th-2\",\"text\":\"Indexer in mixed CASE\",\"raw\":null,\"rawPath\":null,\"ts\":1750000004000,\"ingestedAt\":1750000000009},{\"id\":\"m6\",\"tenantId\":\"default\",\"channel\":\"webhook\",\"source\":null,\"direction\":null,\"fromId\":\"hook\",\"toId\":\"jan\",\"threadKey\":\"th-2\",\"text\":\"ไทย ข้อความ ภาษาไทย\",\"raw\":null,\"rawPath\":null,\"ts\":1750000003000,\"ingestedAt\":1750000000009},{\"id\":\"m5\",\"tenantId\":\"default\",\"channel\":\"maw\",\"source\":null,\"direction\":null,\"fromId\":\"claude48\",\"toId\":\"jan\",\"threadKey\":\"v:a|b:1\",\"text\":\"progress is 100% done, file_name.md, back\\\\slash\",\"raw\":null,\"rawPath\":null,\"ts\":1750000003000,\"ingestedAt\":1750000000009},{\"id\":\"m4\",\"tenantId\":\"default\",\"channel\":\"git\",\"source\":null,\"direction\":null,\"fromId\":null,\"toId\":null,\"threadKey\":null,\"text\":null,\"raw\":null,\"rawPath\":null,\"ts\":1750000002000,\"ingestedAt\":1750000000009},{\"id\":\"m3\",\"tenantId\":\"default\",\"channel\":\"discord\",\"source\":null,\"direction\":null,\"fromId\":\"atlas\",\"toId\":\"jan\",\"threadKey\":\"th-2\",\"text\":\"unrelated chatter\",\"raw\":null,\"rawPath\":null,\"ts\":1750000002000,\"ingestedAt\":1750000000009},{\"id\":\"m2\",\"tenantId\":\"default\",\"channel\":\"vault\",\"source\":\"arra-oracle-v3\",\"direction\":\"inbound\",\"fromId\":\"digger\",\"toId\":\"m5:digger\",\"threadKey\":\"th-1\",\"text\":\"keep rawPath and threadKey approximate\",\"raw\":null,\"rawPath\":\"ψ/inbox/x.md\",\"ts\":1750000001000,\"ingestedAt\":1750000000009},{\"id\":\"m1\",\"tenantId\":\"default\",\"channel\":\"maw\",\"source\":\"ledger\",\"direction\":\"outbound\",\"fromId\":\"claude48\",\"toId\":\"m5:arra-oracle-v3\",\"threadKey\":\"th-1\",\"text\":\"the indexer queued zero vector jobs\",\"raw\":\"{\\\"a\\\":1}\",\"rawPath\":null,\"ts\":1750000000000,\"ingestedAt\":1750000000009}],\"total\":7,\"limit\":50,\"offset\":0}}"
+ },
+ "search-window-empty": {
+  "status": 200,
+  "body": "{\"success\":true,\"data\":{\"messages\":[],\"total\":0,\"limit\":50,\"offset\":0}}"
+ },
+ "search-page-1": {
+  "status": 200,
+  "body": "{\"success\":true,\"data\":{\"messages\":[{\"id\":\"m7\",\"tenantId\":\"default\",\"channel\":\"agent-team\",\"source\":null,\"direction\":null,\"fromId\":\"a\",\"toId\":\"b\",\"threadKey\":\"th-2\",\"text\":\"Indexer in mixed CASE\",\"raw\":null,\"rawPath\":null,\"ts\":1750000004000,\"ingestedAt\":1750000000009},{\"id\":\"m6\",\"tenantId\":\"default\",\"channel\":\"webhook\",\"source\":null,\"direction\":null,\"fromId\":\"hook\",\"toId\":\"jan\",\"threadKey\":\"th-2\",\"text\":\"ไทย ข้อความ ภาษาไทย\",\"raw\":null,\"rawPath\":null,\"ts\":1750000003000,\"ingestedAt\":1750000000009}],\"total\":7,\"limit\":2,\"offset\":0}}"
+ },
+ "search-page-2": {
+  "status": 200,
+  "body": "{\"success\":true,\"data\":{\"messages\":[{\"id\":\"m5\",\"tenantId\":\"default\",\"channel\":\"maw\",\"source\":null,\"direction\":null,\"fromId\":\"claude48\",\"toId\":\"jan\",\"threadKey\":\"v:a|b:1\",\"text\":\"progress is 100% done, file_name.md, back\\\\slash\",\"raw\":null,\"rawPath\":null,\"ts\":1750000003000,\"ingestedAt\":1750000000009},{\"id\":\"m4\",\"tenantId\":\"default\",\"channel\":\"git\",\"source\":null,\"direction\":null,\"fromId\":null,\"toId\":null,\"threadKey\":null,\"text\":null,\"raw\":null,\"rawPath\":null,\"ts\":1750000002000,\"ingestedAt\":1750000000009}],\"total\":7,\"limit\":2,\"offset\":2}}"
+ },
+ "search-page-past-end": {
+  "status": 200,
+  "body": "{\"success\":true,\"data\":{\"messages\":[],\"total\":7,\"limit\":2,\"offset\":50}}"
+ },
+ "search-limit-capped": {
+  "status": 200,
+  "body": "{\"success\":true,\"data\":{\"messages\":[{\"id\":\"m7\",\"tenantId\":\"default\",\"channel\":\"agent-team\",\"source\":null,\"direction\":null,\"fromId\":\"a\",\"toId\":\"b\",\"threadKey\":\"th-2\",\"text\":\"Indexer in mixed CASE\",\"raw\":null,\"rawPath\":null,\"ts\":1750000004000,\"ingestedAt\":1750000000009},{\"id\":\"m6\",\"tenantId\":\"default\",\"channel\":\"webhook\",\"source\":null,\"direction\":null,\"fromId\":\"hook\",\"toId\":\"jan\",\"threadKey\":\"th-2\",\"text\":\"ไทย ข้อความ ภาษาไทย\",\"raw\":null,\"rawPath\":null,\"ts\":1750000003000,\"ingestedAt\":1750000000009},{\"id\":\"m5\",\"tenantId\":\"default\",\"channel\":\"maw\",\"source\":null,\"direction\":null,\"fromId\":\"claude48\",\"toId\":\"jan\",\"threadKey\":\"v:a|b:1\",\"text\":\"progress is 100% done, file_name.md, back\\\\slash\",\"raw\":null,\"rawPath\":null,\"ts\":1750000003000,\"ingestedAt\":1750000000009},{\"id\":\"m4\",\"tenantId\":\"default\",\"channel\":\"git\",\"source\":null,\"direction\":null,\"fromId\":null,\"toId\":null,\"threadKey\":null,\"text\":null,\"raw\":null,\"rawPath\":null,\"ts\":1750000002000,\"ingestedAt\":1750000000009},{\"id\":\"m3\",\"tenantId\":\"default\",\"channel\":\"discord\",\"source\":null,\"direction\":null,\"fromId\":\"atlas\",\"toId\":\"jan\",\"threadKey\":\"th-2\",\"text\":\"unrelated chatter\",\"raw\":null,\"rawPath\":null,\"ts\":1750000002000,\"ingestedAt\":1750000000009},{\"id\":\"m2\",\"tenantId\":\"default\",\"channel\":\"vault\",\"source\":\"arra-oracle-v3\",\"direction\":\"inbound\",\"fromId\":\"digger\",\"toId\":\"m5:digger\",\"threadKey\":\"th-1\",\"text\":\"keep rawPath and threadKey approximate\",\"raw\":null,\"rawPath\":\"ψ/inbox/x.md\",\"ts\":1750000001000,\"ingestedAt\":1750000000009},{\"id\":\"m1\",\"tenantId\":\"default\",\"channel\":\"maw\",\"source\":\"ledger\",\"direction\":\"outbound\",\"fromId\":\"claude48\",\"toId\":\"m5:arra-oracle-v3\",\"threadKey\":\"th-1\",\"text\":\"the indexer queued zero vector jobs\",\"raw\":\"{\\\"a\\\":1}\",\"rawPath\":null,\"ts\":1750000000000,\"ingestedAt\":1750000000009}],\"total\":7,\"limit\":200,\"offset\":0}}"
+ },
+ "search-blank-values": {
+  "status": 200,
+  "body": "{\"success\":true,\"data\":{\"messages\":[{\"id\":\"m7\",\"tenantId\":\"default\",\"channel\":\"agent-team\",\"source\":null,\"direction\":null,\"fromId\":\"a\",\"toId\":\"b\",\"threadKey\":\"th-2\",\"text\":\"Indexer in mixed CASE\",\"raw\":null,\"rawPath\":null,\"ts\":1750000004000,\"ingestedAt\":1750000000009},{\"id\":\"m6\",\"tenantId\":\"default\",\"channel\":\"webhook\",\"source\":null,\"direction\":null,\"fromId\":\"hook\",\"toId\":\"jan\",\"threadKey\":\"th-2\",\"text\":\"ไทย ข้อความ ภาษาไทย\",\"raw\":null,\"rawPath\":null,\"ts\":1750000003000,\"ingestedAt\":1750000000009},{\"id\":\"m5\",\"tenantId\":\"default\",\"channel\":\"maw\",\"source\":null,\"direction\":null,\"fromId\":\"claude48\",\"toId\":\"jan\",\"threadKey\":\"v:a|b:1\",\"text\":\"progress is 100% done, file_name.md, back\\\\slash\",\"raw\":null,\"rawPath\":null,\"ts\":1750000003000,\"ingestedAt\":1750000000009},{\"id\":\"m4\",\"tenantId\":\"default\",\"channel\":\"git\",\"source\":null,\"direction\":null,\"fromId\":null,\"toId\":null,\"threadKey\":null,\"text\":null,\"raw\":null,\"rawPath\":null,\"ts\":1750000002000,\"ingestedAt\":1750000000009},{\"id\":\"m3\",\"tenantId\":\"default\",\"channel\":\"discord\",\"source\":null,\"direction\":null,\"fromId\":\"atlas\",\"toId\":\"jan\",\"threadKey\":\"th-2\",\"text\":\"unrelated chatter\",\"raw\":null,\"rawPath\":null,\"ts\":1750000002000,\"ingestedAt\":1750000000009},{\"id\":\"m2\",\"tenantId\":\"default\",\"channel\":\"vault\",\"source\":\"arra-oracle-v3\",\"direction\":\"inbound\",\"fromId\":\"digger\",\"toId\":\"m5:digger\",\"threadKey\":\"th-1\",\"text\":\"keep rawPath and threadKey approximate\",\"raw\":null,\"rawPath\":\"ψ/inbox/x.md\",\"ts\":1750000001000,\"ingestedAt\":1750000000009},{\"id\":\"m1\",\"tenantId\":\"default\",\"channel\":\"maw\",\"source\":\"ledger\",\"direction\":\"outbound\",\"fromId\":\"claude48\",\"toId\":\"m5:arra-oracle-v3\",\"threadKey\":\"th-1\",\"text\":\"the indexer queued zero vector jobs\",\"raw\":\"{\\\"a\\\":1}\",\"rawPath\":null,\"ts\":1750000000000,\"ingestedAt\":1750000000009}],\"total\":7,\"limit\":50,\"offset\":0}}"
+ },
+ "search-unknown-param": {
+  "status": 200,
+  "body": "{\"success\":true,\"data\":{\"messages\":[{\"id\":\"m7\",\"tenantId\":\"default\",\"channel\":\"agent-team\",\"source\":null,\"direction\":null,\"fromId\":\"a\",\"toId\":\"b\",\"threadKey\":\"th-2\",\"text\":\"Indexer in mixed CASE\",\"raw\":null,\"rawPath\":null,\"ts\":1750000004000,\"ingestedAt\":1750000000009},{\"id\":\"m6\",\"tenantId\":\"default\",\"channel\":\"webhook\",\"source\":null,\"direction\":null,\"fromId\":\"hook\",\"toId\":\"jan\",\"threadKey\":\"th-2\",\"text\":\"ไทย ข้อความ ภาษาไทย\",\"raw\":null,\"rawPath\":null,\"ts\":1750000003000,\"ingestedAt\":1750000000009},{\"id\":\"m5\",\"tenantId\":\"default\",\"channel\":\"maw\",\"source\":null,\"direction\":null,\"fromId\":\"claude48\",\"toId\":\"jan\",\"threadKey\":\"v:a|b:1\",\"text\":\"progress is 100% done, file_name.md, back\\\\slash\",\"raw\":null,\"rawPath\":null,\"ts\":1750000003000,\"ingestedAt\":1750000000009},{\"id\":\"m4\",\"tenantId\":\"default\",\"channel\":\"git\",\"source\":null,\"direction\":null,\"fromId\":null,\"toId\":null,\"threadKey\":null,\"text\":null,\"raw\":null,\"rawPath\":null,\"ts\":1750000002000,\"ingestedAt\":1750000000009},{\"id\":\"m3\",\"tenantId\":\"default\",\"channel\":\"discord\",\"source\":null,\"direction\":null,\"fromId\":\"atlas\",\"toId\":\"jan\",\"threadKey\":\"th-2\",\"text\":\"unrelated chatter\",\"raw\":null,\"rawPath\":null,\"ts\":1750000002000,\"ingestedAt\":1750000000009},{\"id\":\"m2\",\"tenantId\":\"default\",\"channel\":\"vault\",\"source\":\"arra-oracle-v3\",\"direction\":\"inbound\",\"fromId\":\"digger\",\"toId\":\"m5:digger\",\"threadKey\":\"th-1\",\"text\":\"keep rawPath and threadKey approximate\",\"raw\":null,\"rawPath\":\"ψ/inbox/x.md\",\"ts\":1750000001000,\"ingestedAt\":1750000000009},{\"id\":\"m1\",\"tenantId\":\"default\",\"channel\":\"maw\",\"source\":\"ledger\",\"direction\":\"outbound\",\"fromId\":\"claude48\",\"toId\":\"m5:arra-oracle-v3\",\"threadKey\":\"th-1\",\"text\":\"the indexer queued zero vector jobs\",\"raw\":\"{\\\"a\\\":1}\",\"rawPath\":null,\"ts\":1750000000000,\"ingestedAt\":1750000000009}],\"total\":7,\"limit\":50,\"offset\":0}}"
+ },
+ "search-repeated-text": {
+  "status": 200,
+  "body": "{\"success\":true,\"data\":{\"messages\":[{\"id\":\"m7\",\"tenantId\":\"default\",\"channel\":\"agent-team\",\"source\":null,\"direction\":null,\"fromId\":\"a\",\"toId\":\"b\",\"threadKey\":\"th-2\",\"text\":\"Indexer in mixed CASE\",\"raw\":null,\"rawPath\":null,\"ts\":1750000004000,\"ingestedAt\":1750000000009},{\"id\":\"m1\",\"tenantId\":\"default\",\"channel\":\"maw\",\"source\":\"ledger\",\"direction\":\"outbound\",\"fromId\":\"claude48\",\"toId\":\"m5:arra-oracle-v3\",\"threadKey\":\"th-1\",\"text\":\"the indexer queued zero vector jobs\",\"raw\":\"{\\\"a\\\":1}\",\"rawPath\":null,\"ts\":1750000000000,\"ingestedAt\":1750000000009}],\"total\":2,\"limit\":50,\"offset\":0}}"
+ },
+ "search-repeated-limit": {
+  "status": 200,
+  "body": "{\"success\":true,\"data\":{\"messages\":[{\"id\":\"m7\",\"tenantId\":\"default\",\"channel\":\"agent-team\",\"source\":null,\"direction\":null,\"fromId\":\"a\",\"toId\":\"b\",\"threadKey\":\"th-2\",\"text\":\"Indexer in mixed CASE\",\"raw\":null,\"rawPath\":null,\"ts\":1750000004000,\"ingestedAt\":1750000000009},{\"id\":\"m6\",\"tenantId\":\"default\",\"channel\":\"webhook\",\"source\":null,\"direction\":null,\"fromId\":\"hook\",\"toId\":\"jan\",\"threadKey\":\"th-2\",\"text\":\"ไทย ข้อความ ภาษาไทย\",\"raw\":null,\"rawPath\":null,\"ts\":1750000003000,\"ingestedAt\":1750000000009},{\"id\":\"m5\",\"tenantId\":\"default\",\"channel\":\"maw\",\"source\":null,\"direction\":null,\"fromId\":\"claude48\",\"toId\":\"jan\",\"threadKey\":\"v:a|b:1\",\"text\":\"progress is 100% done, file_name.md, back\\\\slash\",\"raw\":null,\"rawPath\":null,\"ts\":1750000003000,\"ingestedAt\":1750000000009}],\"total\":7,\"limit\":3,\"offset\":0}}"
+ },
+ "search-tenant-acme": {
+  "status": 200,
+  "body": "{\"success\":true,\"data\":{\"messages\":[{\"id\":\"o2\",\"tenantId\":\"acme\",\"channel\":\"vault\",\"source\":null,\"direction\":null,\"fromId\":\"acme-bot\",\"toId\":\"acme-ops\",\"threadKey\":\"acme-th\",\"text\":\"acme second\",\"raw\":null,\"rawPath\":null,\"ts\":1750000000600,\"ingestedAt\":1750000000009},{\"id\":\"o1\",\"tenantId\":\"acme\",\"channel\":\"maw\",\"source\":null,\"direction\":null,\"fromId\":\"acme-bot\",\"toId\":\"acme-ops\",\"threadKey\":\"th-1\",\"text\":\"acme only: the indexer\",\"raw\":null,\"rawPath\":null,\"ts\":1750000000500,\"ingestedAt\":1750000000009}],\"total\":2,\"limit\":50,\"offset\":0}}"
+ },
+ "search-tenant-legacy-header": {
+  "status": 200,
+  "body": "{\"success\":true,\"data\":{\"messages\":[{\"id\":\"o2\",\"tenantId\":\"acme\",\"channel\":\"vault\",\"source\":null,\"direction\":null,\"fromId\":\"acme-bot\",\"toId\":\"acme-ops\",\"threadKey\":\"acme-th\",\"text\":\"acme second\",\"raw\":null,\"rawPath\":null,\"ts\":1750000000600,\"ingestedAt\":1750000000009},{\"id\":\"o1\",\"tenantId\":\"acme\",\"channel\":\"maw\",\"source\":null,\"direction\":null,\"fromId\":\"acme-bot\",\"toId\":\"acme-ops\",\"threadKey\":\"th-1\",\"text\":\"acme only: the indexer\",\"raw\":null,\"rawPath\":null,\"ts\":1750000000500,\"ingestedAt\":1750000000009}],\"total\":2,\"limit\":50,\"offset\":0}}"
+ },
+ "search-tenant-org-header": {
+  "status": 200,
+  "body": "{\"success\":true,\"data\":{\"messages\":[{\"id\":\"o2\",\"tenantId\":\"acme\",\"channel\":\"vault\",\"source\":null,\"direction\":null,\"fromId\":\"acme-bot\",\"toId\":\"acme-ops\",\"threadKey\":\"acme-th\",\"text\":\"acme second\",\"raw\":null,\"rawPath\":null,\"ts\":1750000000600,\"ingestedAt\":1750000000009},{\"id\":\"o1\",\"tenantId\":\"acme\",\"channel\":\"maw\",\"source\":null,\"direction\":null,\"fromId\":\"acme-bot\",\"toId\":\"acme-ops\",\"threadKey\":\"th-1\",\"text\":\"acme only: the indexer\",\"raw\":null,\"rawPath\":null,\"ts\":1750000000500,\"ingestedAt\":1750000000009}],\"total\":2,\"limit\":50,\"offset\":0}}"
+ },
+ "search-tenant-nobody": {
+  "status": 200,
+  "body": "{\"success\":true,\"data\":{\"messages\":[],\"total\":0,\"limit\":50,\"offset\":0}}"
+ },
+ "err-unknown-channel": {
+  "status": 400,
+  "body": "{\"success\":false,\"error\":\"unknown channel(s): slack. Known channels: maw, vault, webhook, discord, agent-team, git\"}"
+ },
+ "err-one-bad-channel": {
+  "status": 400,
+  "body": "{\"success\":false,\"error\":\"unknown channel(s): slack. Known channels: maw, vault, webhook, discord, agent-team, git\"}"
+ },
+ "err-bad-since": {
+  "status": 400,
+  "body": "{\"success\":false,\"error\":\"since must be epoch milliseconds or a parseable date, got \\\"not-a-date\\\"\"}"
+ },
+ "err-bad-until": {
+  "status": 400,
+  "body": "{\"success\":false,\"error\":\"until must be epoch milliseconds or a parseable date, got \\\"tomorrow-ish\\\"\"}"
+ },
+ "err-negative-offset": {
+  "status": 400,
+  "body": "{\"success\":false,\"error\":\"offset must be a non-negative integer, got \\\"-1\\\"\"}"
+ },
+ "err-zero-limit": {
+  "status": 400,
+  "body": "{\"success\":false,\"error\":\"limit must be a positive integer, got \\\"0\\\"\"}"
+ },
+ "err-fractional-limit": {
+  "status": 400,
+  "body": "{\"success\":false,\"error\":\"limit must be a positive integer, got \\\"1.5\\\"\"}"
+ },
+ "err-word-offset": {
+  "status": 400,
+  "body": "{\"success\":false,\"error\":\"offset must be a non-negative integer, got \\\"abc\\\"\"}"
+ },
+ "err-bad-tenant": {
+  "status": 400,
+  "body": "{\"success\":false,\"error\":\"invalid tenant id\"}"
+ },
+ "err-conflicting-tenants": {
+  "status": 400,
+  "body": "{\"success\":false,\"error\":\"conflicting tenant headers\"}"
+ },
+ "thread-th-1": {
+  "status": 200,
+  "body": "{\"success\":true,\"data\":{\"key\":\"th-1\",\"messages\":[{\"id\":\"m1\",\"tenantId\":\"default\",\"channel\":\"maw\",\"source\":\"ledger\",\"direction\":\"outbound\",\"fromId\":\"claude48\",\"toId\":\"m5:arra-oracle-v3\",\"threadKey\":\"th-1\",\"text\":\"the indexer queued zero vector jobs\",\"raw\":\"{\\\"a\\\":1}\",\"rawPath\":null,\"ts\":1750000000000,\"ingestedAt\":1750000000009},{\"id\":\"m2\",\"tenantId\":\"default\",\"channel\":\"vault\",\"source\":\"arra-oracle-v3\",\"direction\":\"inbound\",\"fromId\":\"digger\",\"toId\":\"m5:digger\",\"threadKey\":\"th-1\",\"text\":\"keep rawPath and threadKey approximate\",\"raw\":null,\"rawPath\":\"ψ/inbox/x.md\",\"ts\":1750000001000,\"ingestedAt\":1750000000009}],\"total\":2}}"
+ },
+ "thread-th-2": {
+  "status": 200,
+  "body": "{\"success\":true,\"data\":{\"key\":\"th-2\",\"messages\":[{\"id\":\"m3\",\"tenantId\":\"default\",\"channel\":\"discord\",\"source\":null,\"direction\":null,\"fromId\":\"atlas\",\"toId\":\"jan\",\"threadKey\":\"th-2\",\"text\":\"unrelated chatter\",\"raw\":null,\"rawPath\":null,\"ts\":1750000002000,\"ingestedAt\":1750000000009},{\"id\":\"m6\",\"tenantId\":\"default\",\"channel\":\"webhook\",\"source\":null,\"direction\":null,\"fromId\":\"hook\",\"toId\":\"jan\",\"threadKey\":\"th-2\",\"text\":\"ไทย ข้อความ ภาษาไทย\",\"raw\":null,\"rawPath\":null,\"ts\":1750000003000,\"ingestedAt\":1750000000009},{\"id\":\"m7\",\"tenantId\":\"default\",\"channel\":\"agent-team\",\"source\":null,\"direction\":null,\"fromId\":\"a\",\"toId\":\"b\",\"threadKey\":\"th-2\",\"text\":\"Indexer in mixed CASE\",\"raw\":null,\"rawPath\":null,\"ts\":1750000004000,\"ingestedAt\":1750000000009}],\"total\":3}}"
+ },
+ "thread-piped-key": {
+  "status": 200,
+  "body": "{\"success\":true,\"data\":{\"key\":\"v:a|b:1\",\"messages\":[{\"id\":\"m5\",\"tenantId\":\"default\",\"channel\":\"maw\",\"source\":null,\"direction\":null,\"fromId\":\"claude48\",\"toId\":\"jan\",\"threadKey\":\"v:a|b:1\",\"text\":\"progress is 100% done, file_name.md, back\\\\slash\",\"raw\":null,\"rawPath\":null,\"ts\":1750000003000,\"ingestedAt\":1750000000009}],\"total\":1}}"
+ },
+ "thread-unknown": {
+  "status": 200,
+  "body": "{\"success\":true,\"data\":{\"key\":\"no-such-thread\",\"messages\":[],\"total\":0}}"
+ },
+ "thread-other-tenant": {
+  "status": 200,
+  "body": "{\"success\":true,\"data\":{\"key\":\"th-1\",\"messages\":[{\"id\":\"o1\",\"tenantId\":\"acme\",\"channel\":\"maw\",\"source\":null,\"direction\":null,\"fromId\":\"acme-bot\",\"toId\":\"acme-ops\",\"threadKey\":\"th-1\",\"text\":\"acme only: the indexer\",\"raw\":null,\"rawPath\":null,\"ts\":1750000000500,\"ingestedAt\":1750000000009}],\"total\":1}}"
+ },
+ "thread-tenant-leak-guard": {
+  "status": 200,
+  "body": "{\"success\":true,\"data\":{\"key\":\"acme-th\",\"messages\":[],\"total\":0}}"
+ }
+}

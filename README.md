@@ -1,0 +1,60 @@
+# arra-fleet-log
+
+The fleet message log for arra: search every channel (maw, vault, webhook, discord, agent-team, git) and read one thread oldest-first, over HTTP. The plugin owns the tables `fleet_messages` and `fleet_ingest_cursor` and ships the vault ingest that fills them from a repo's `ψ/inbox`.
+
+## Install
+
+```
+maw plugin install Soul-Brews-Studio/arra-fleet-log
+maw fleet-log --help
+```
+
+Update: `maw plugin update fleet-log`
+
+No restart: arra picks the plugin up, and on load it adopts `fleet_messages` and `fleet_ingest_cursor` in place (rows stay, nothing is dropped). Needs Bun (the plugin opens the arra database with `bun:sqlite`) and an arra with plugin-owned tables (#3132).
+
+## Quick start
+
+Nothing to configure for the routes: they read the arra database. To fill the log from a repo's vault inbox:
+
+```
+bun scripts/ingest-vault.ts --repo-root /path/to/repo --db /path/to/oracle.db
+curl -s 'http://127.0.0.1:47778/api/fleet-log/search?query=handoff&channel=vault,maw&limit=20'
+curl -s 'http://127.0.0.1:47778/api/fleet-log/search?from=digger&since=2026-07-01'
+curl -s 'http://127.0.0.1:47778/api/fleet-log/thread/vault%3Adigger%7Cm5%3Adigger%3A1782864000000'
+```
+
+| route | input | answers |
+|---|---|---|
+| `GET /api/fleet-log/search` | `query` (text contains), `channel` (comma list), `from` / `to` (sender / recipient id), `since` / `until` (epoch ms or a date), `limit` (default 50, at most 200), `offset` | `{success, data:{messages, total, limit, offset}}`, newest first; `total` is the unpaginated count |
+| `GET /api/fleet-log/thread/:key` | the `threadKey` of a message | `{success, data:{key, messages, total}}`, oldest first; an unknown key is an empty thread |
+
+A filter it does not understand is a `400 {success:false, error}` (an unknown channel, an unparseable date, a limit below 1), never a silent match-everything. Each message has `id, tenantId, channel, source, direction, fromId, toId, threadKey, text, raw, rawPath, ts, ingestedAt`.
+
+## Configuration
+
+| setting | default | what |
+|---|---|---|
+| env `ORACLE_DB_PATH` | | the database file; else `$ORACLE_DATA_DIR/oracle.db`, else `~/.arra-oracle-v2/oracle.db` |
+| header `X-Oracle-Tenant` (or `X-Tenant-ID`, `X-Org-Id`) | `default` | which tenant's messages are read; a request never sees another tenant's |
+| env `ORACLE_TENANT_API_KEYS`, `ORACLE_TENANT_TOKENS` | | read the way arra reads them: a key names its tenant, a token is required where one is set |
+| `--repo-root`, `--db` (ingest) | the current directory, the arra database | which repo's `ψ/inbox` to read, which database to write |
+
+## Notes
+
+- **The same answers as core.** The routes were arra's own (`src/routes/fleet-log/`); the plugin answers the same paths with the same status and body text. `tests/golden.json` holds core's recorded answers to 44 requests and `just parity` compares live against arra.
+- **Ingest.** `ψ/inbox/*.md` files newer than the cursor are upserted as `channel=vault`, `source=arra-oracle-v3`, `direction=inbound`, tenant `default`. The cursor is the newest file mtime; a failed run leaves `status=error` and the last good cursor. The thread key groups the two participants in 30-minute windows: approximate, not a real thread id.
+- **Search `query` and `% _ \`.** Kept as core has it: the text is escaped for LIKE but the query has no `ESCAPE` clause, so a search containing `%`, `_` or `\` matches nothing. The plugin does not fix it on the move; it is pinned in the golden answers (`search-text-percent`, `-underscore`, `-backslash`).
+- **Tables.** `migrations/0000_adopt.sql` is core's migration `0041_fleet_log` with `IF NOT EXISTS` on every statement: on a database arra already built it changes nothing and records itself. A plugin cannot drop tables; uninstalling leaves the rows.
+- **Database access.** In this version `fl-db.ts` opens the file itself (read-only for the routes). When arra hands plugins a database handle (`ctx.host`, #3133) that file is the only place that changes.
+
+## Development
+
+```
+git clone https://github.com/Soul-Brews-Studio/arra-fleet-log && cd arra-fleet-log
+just check
+just test
+ARRA_ROOT=/path/to/arra-oracle-v3 just parity
+```
+
+`just test` needs only Bun and runs on temp databases. `just parity` also needs an arra checkout with `node_modules`: it builds a database from core's migrations, lets arra's loader adopt the tables and mount the plugin, and compares every request with arra's own routes. `just record-golden` rewrites `tests/golden.json` from arra. `just install` copies the plugin into `~/.arra/plugins/fleet-log`.
